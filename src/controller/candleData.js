@@ -40,7 +40,7 @@ const fetchCandleData = async () => {
         });
     
         if (!data || data.success === false || !Array.isArray(data.data)) {
-          console.log("Error fetching data from API:", data);
+          console.log("Error fetching candle data from API:");
         }else{
             const stockData = data.data.map(
                 ([time, open, high, low, close, volume]) => ({

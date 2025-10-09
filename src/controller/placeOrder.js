@@ -210,18 +210,23 @@ class OrderPlacer {
     }    
 
     async dayCloseCheck(){
-        console.log('checking day close')
-        if(this.isOrderPlaced == null) return;
-
-        this.isOrderProcessStarted = true;
-        try{
-            await this.initiateOrder(this.ltp, this.superTrendDirection, "DAY_TIME_END", this.superTrendValue);
+        console.log('checking day close');
+        if(this.isOrderPlaced == null){
             await this.allowLiveOrder();
-        }catch(e){
-            console.log('error at DAY_TIME_END square off',e)
-        }finally{
-            this.isOrderProcessStarted = false;
-        }
+            return
+        }else{
+             this.isOrderProcessStarted = true;
+            try{
+                await this.initiateOrder(this.ltp, this.superTrendDirection, "DAY_TIME_END", this.superTrendValue);
+            }catch(e){
+                console.log('error at DAY_TIME_END square off',e)
+            }finally{
+                this.isOrderProcessStarted = false;
+                await this.allowLiveOrder();
+            }
+        } 
+
+       
     }
 
     async disAllowLiveOrder(){
