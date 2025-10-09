@@ -175,7 +175,7 @@ class OrderPlacer {
     
                 this.isOrderPlaced = null;
                 if(description == "TargetAchived"){
-                    // await this.disAllowLiveOrder()
+                    await this.disAllowLiveOrder()
                 }
 
                 return true
@@ -231,7 +231,7 @@ class OrderPlacer {
                 { isLiveOrdresAllowed: false},
                 { new: true }
             );
-            console.log('Disabled the live orders')
+            console.log('Disabled the live orders on profit')
         }catch(e){
             console.log('error in disabling the live orders', e)
         }

@@ -13,7 +13,8 @@ const placeFirstOrderToAngel = async( ltp, superTrendDirection ) => {
     // console.log(' found the list')
     if(list && list.length >0){
         // let increasedLTP = superTrendDirection == "up" ? ltp - 400 : ltp + 400
-        let increasedLTP = superTrendDirection == "up" ? ltp + 5000 : ltp - 5000
+        // let increasedLTP = superTrendDirection == "up" ? ltp + 5000 : ltp - 5000
+        let increasedLTP = superTrendDirection == "up" ? ltp  : ltp 
         const instrument = selectOption(list, superTrendDirection, increasedLTP);
         // console.log(' found the instrument', instrument)
         if(instrument && instrument.tradingsymbol){
